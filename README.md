@@ -20,6 +20,35 @@ collab skill install
 - `/collab kiểm tra các comment của tôi và update`
 - `/collab` kèm bản **Copy changes**
 
+## Nhờ agent cài hộ
+
+Dán nguyên khối dưới đây cho agent đang làm việc trong repo của bạn (Claude Code, Codex, Cursor, pi, Antigravity đều được):
+
+```text
+Bạn hãy cài Collab cho máy này và mở canvas cho repo đang làm việc. Làm đúng các bước, không tự mở rộng phạm vi.
+
+1. Kiểm tra nền tảng và Node: `node --version`.
+   Cần Node 22 trở lên, macOS hoặc Linux. Thiếu Node, Node cũ hơn 22, hoặc máy Windows thì dừng lại, báo tôi và đề xuất cách cài Node 22 — đừng tự cài.
+
+2. Cài Collab bằng đúng một lệnh, không dùng sudo:
+   npm install --global https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz
+   Bước này cài luôn skill Collab. Output phải có dòng `collab: skill …`.
+
+3. Xác nhận: `collab version` phải từ 0.3.3 trở lên.
+   - `EACCES`: đừng dùng sudo. Cài Node qua nvm hoặc fnm, hoặc `npm config set prefix ~/.npm-global` rồi thêm `~/.npm-global/bin` vào PATH.
+   - `command not found`: thêm `$(npm prefix --global)/bin` vào PATH rồi thử lại.
+
+4. Mở canvas ở thư mục gốc repo: `collab open`.
+   - Gửi tôi `url` dạng link bấm được.
+   - `started: false` nghĩa là canvas đã chạy sẵn — vẫn dùng `url` đó.
+
+5. Ranh giới: không sửa source, không commit, không đẩy gì lên mạng, không đổi cấu hình ngoài PATH hoặc npm prefix ở bước 3. `.collab/` là dữ liệu chạy của canvas, không commit.
+
+6. Báo lại: version đã cài, link canvas, lỗi nào đã gặp kèm nguyên nhân đã xác định.
+```
+
+Cài xong, skill nằm ở `~/.agents/skills/collab/SKILL.md` (Claude Code: `~/.claude/skills/collab`). Các việc sau chỉ cần nói `/collab` hoặc "cập nhật collab".
+
 ## Chạy canvas
 
 Trong repo của dự án:
