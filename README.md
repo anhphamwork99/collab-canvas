@@ -9,11 +9,11 @@ Repo này chỉ chứa bản phát hành. Mã nguồn nằm ở một repo riên
 Cần Node.js 22 trở lên, macOS hoặc Linux.
 
 ```sh
-npm install --global https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz
-collab skill install
+npm install --global --ignore-scripts https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz &&
+  "$(npm prefix --global)/bin/collab" skill install
 ```
 
-`collab skill install` cài skill Collab cho Claude Code, Codex, Cursor, pi và Antigravity. Từ đó chỉ cần nói với agent:
+Lệnh cài CLI rồi đồng bộ skill trực tiếp, kể cả khi npm chặn `postinstall`. Nếu agent chưa thấy skill, mở một phiên agent mới rồi dùng:
 
 - `/collab mở canvas`
 - `/collab đưa screen Checkout lên canvas`
@@ -31,8 +31,9 @@ Bạn hãy cài Collab cho máy này và mở canvas cho repo đang làm việc.
    Cần Node 22 trở lên, macOS hoặc Linux. Thiếu Node, Node cũ hơn 22, hoặc máy Windows thì dừng lại, báo tôi và đề xuất cách cài Node 22 — đừng tự cài.
 
 2. Cài Collab bằng đúng một lệnh, không dùng sudo:
-   npm install --global https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz
-   Bước này cài luôn skill Collab. Output phải có dòng `collab: skill …`.
+   npm install --global --ignore-scripts https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz &&
+     "$(npm prefix --global)/bin/collab" skill install
+   npm cài CLI, sau đó lệnh `skill install` phải trả JSON có `ok: true`. Nếu CLI đã có mà thiếu skill, chỉ cần chạy `collab skill install`.
 
 3. Xác nhận: `collab version` phải từ 0.3.3 trở lên.
    - `EACCES`: đừng dùng sudo. Cài Node qua nvm hoặc fnm, hoặc `npm config set prefix ~/.npm-global` rồi thêm `~/.npm-global/bin` vào PATH.
