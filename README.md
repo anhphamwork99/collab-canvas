@@ -1,2 +1,45 @@
-# collab-canvas
-Releases for Collab — canvas cục bộ để designer và coding agent đặt các bản build cạnh nhau
+# Collab
+
+Canvas cục bộ trong trình duyệt để designer và coding agent đặt các bản build frontend cạnh nhau, thử trực tiếp và trao đổi qua comment ghim đúng vị trí. Frame có thể là thư mục build tĩnh, tệp HTML, ảnh, video hoặc audio.
+
+Repo này chỉ chứa bản phát hành. Mã nguồn nằm ở một repo riêng.
+
+## Cài đặt
+
+Cần Node.js 22 trở lên, macOS hoặc Linux.
+
+```sh
+npm install --global https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz
+collab skill install
+```
+
+`collab skill install` cài skill Collab cho Claude Code, Codex, Cursor, pi và Antigravity. Từ đó chỉ cần nói với agent:
+
+- `/collab mở canvas`
+- `/collab đưa screen Checkout lên canvas`
+- `/collab kiểm tra các comment của tôi và update`
+- `/collab` kèm bản **Copy changes**
+
+## Chạy canvas
+
+Trong repo của dự án:
+
+```sh
+collab open
+```
+
+Lệnh in ra link canvas và giữ nó chạy nền. Đóng bằng `collab stop`.
+
+Máy không vào được mạng để tải: lấy tệp `.tgz` ở [trang Releases](https://github.com/anhphamwork99/collab-canvas/releases/latest) rồi `npm install --global ./collab-canvas-cli.tgz`.
+
+## Cập nhật
+
+```sh
+collab upgrade --from https://github.com/anhphamwork99/collab-canvas/releases/latest/download/collab-canvas-cli.tgz
+```
+
+Lệnh này cài bản mới, đồng bộ skill và mở lại canvas đang chạy. Muốn ghim một bản cụ thể thì dùng tag: `…/releases/download/v0.3.0/collab-canvas-cli.tgz`.
+
+## Giấy phép
+
+PolyForm Shield 1.0.0: dùng, sửa và chia sẻ lại đều được, miễn không dùng để làm sản phẩm cạnh tranh với Collab. Toàn văn ở [LICENSE.md](LICENSE.md). Giao diện Canvas có kèm các thư viện mã nguồn mở; thông báo của chúng nằm trong tệp `THIRD-PARTY-NOTICES.md` bên trong gói phát hành.
